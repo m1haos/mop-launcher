@@ -8,14 +8,32 @@
 const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
-const { app } = require('electron');
+const electron = require('electron');
+const paths = require('./paths');
+
+const app = electron && typeof electron === 'object' ? electron.app : null;
+
+function appPath() {
+  return app?.getAppPath ? app.getAppPath() : path.resolve(__dirname, '..', '..');
+}
+
+function userDataDir() {
+  if (process.env.MOP_USER_DATA) return process.env.MOP_USER_DATA;
+  return app?.getPath ? app.getPath('userData') : paths.defaultUserData();
+}
 
 function config() {
-  return JSON.parse(fs.readFileSync(path.join(app.getAppPath(), 'config.json'), 'utf8'));
+  return JSON.parse(fs.readFileSync(path.join(appPath(), 'config.json'), 'utf8'));
 }
 
 function cacheFile() {
-  return path.join(app.getPath('userData'), 'manifest-cache.json');
+  return path.join(userDataDir(), 'manifest-cache.json');
+}
+
+const isComingSoon = map => Boolean(map && (map.comingSoon || map.status === 'soon'));
+
+function revisionOf(manifest) {
+  return Number.isInteger(manifest?.catalogRevision) ? manifest.catalogRevision : 1;
 }
 
 // Games group maps as chapters ("games" in the manifest, since launcher 0.2). Launchers 0.1.x
@@ -41,7 +59,7 @@ function resolveLinks(manifest, base) {
     world: map.world ? { ...map.world, url: abs(map.world.url) } : null,
   }));
   const games = groupGames(manifest, maps).map(game => ({ ...game, cover: abs(game.cover) }));
-  return { maps, games };
+  return { maps, games, catalogRevision: revisionOf(manifest) };
 }
 
 const isLink = source => /^https?:\/\//.test(source);
@@ -63,52 +81,93 @@ async function download(url) {
 
 function readLocal(rel, base) {
   const file = path.resolve(base, rel);
-  const manifest = check(JSON.parse(fs.readFileSync(file, 'utf8')));
-  return resolveLinks(manifest, pathToFileURL(file).href);
+  const raw = check(JSON.parse(fs.readFileSync(file, 'utf8')));
+  return resolveLinks(raw, pathToFileURL(file).href);
 }
 
 // Paths in config.json are relative to the launcher: the project folder in development,
 // the resources folder of an installed launcher (dist-pack/ lies there, next to app.asar)
 function appDir() {
-  return app.isPackaged ? process.resourcesPath : app.getAppPath();
+  return app?.isPackaged ? process.resourcesPath : appPath();
 }
 
 // The installer puts dist-pack/ next to app.asar (extraResources in package.json)
 function bundledDir() {
   const rel = config().bundled;
-  return rel ? path.dirname(path.resolve(app.isPackaged ? process.resourcesPath : app.getAppPath(), rel)) : null;
+  return rel ? path.dirname(path.resolve(appDir(), rel)) : null;
 }
 
-function bundled(rel) {
+function readBundled(rel) {
   if (!rel) return null;
   try {
-    return readLocal(rel, app.isPackaged ? process.resourcesPath : app.getAppPath());
+    const file = path.resolve(appDir(), rel);
+    const raw = check(JSON.parse(fs.readFileSync(file, 'utf8')));
+    return { raw, resolved: resolveLinks(raw, pathToFileURL(file).href) };
   } catch {
     return null;
   }
+}
+
+// Keep bundled comingSoon maps and game entries when remote still serves an older catalogRevision
+function mergeWithBundled(remoteRaw, bundledData, remoteBase) {
+  const remoteResolved = resolveLinks(remoteRaw, remoteBase);
+  if (!bundledData || revisionOf(remoteRaw) >= revisionOf(bundledData.raw)) {
+    return remoteResolved;
+  }
+  const remoteById = new Map(remoteResolved.maps.map(m => [m.id, m]));
+  const maps = bundledData.resolved.maps.map(bMap => {
+    if (isComingSoon(bMap)) return bMap;
+    const rMap = remoteById.get(bMap.id);
+    if (!rMap || isComingSoon(rMap)) return bMap;
+    return {
+      ...bMap,
+      version: rMap.version ?? bMap.version,
+      minecraft: rMap.minecraft ?? bMap.minecraft,
+      forge: rMap.forge ?? null,
+      neoforge: rMap.neoforge ?? null,
+      pack: rMap.pack ?? bMap.pack,
+      world: rMap.world ?? bMap.world,
+      cover: rMap.cover ?? bMap.cover,
+      coverSha1: rMap.coverSha1 ?? bMap.coverSha1,
+    };
+  });
+  return {
+    maps,
+    games: bundledData.resolved.games,
+    catalogRevision: revisionOf(bundledData.raw),
+  };
+}
+
+function writeCacheIfFresh(remoteRaw, bundledData) {
+  if (bundledData && revisionOf(remoteRaw) < revisionOf(bundledData.raw)) return;
+  fs.mkdirSync(path.dirname(cacheFile()), { recursive: true });
+  fs.writeFileSync(cacheFile(), JSON.stringify(remoteRaw), 'utf8');
 }
 
 // The list that is on disk right now, without the network; null if there is none
 function loadLocal() {
   const { manifest: source, bundled: bundledRel } = config();
   if (!isLink(source)) return { ...readLocal(source, appDir()), offline: false };
+  const bundledData = readBundled(bundledRel);
   try {
-    const manifest = check(JSON.parse(fs.readFileSync(cacheFile(), 'utf8')));
-    return { ...resolveLinks(manifest, source), offline: false };
+    const cachedRaw = check(JSON.parse(fs.readFileSync(cacheFile(), 'utf8')));
+    if (!bundledData || revisionOf(cachedRaw) >= revisionOf(bundledData.raw)) {
+      return { ...resolveLinks(cachedRaw, source), offline: false };
+    }
   } catch {
-    const list = bundled(bundledRel);
-    return list ? { ...list, offline: false } : null;
+    // Missing or unreadable cache falls back to bundled
   }
+  return bundledData ? { ...bundledData.resolved, offline: false } : null;
 }
 
 // The fresh list from the link; it also becomes the local copy for the next start
 async function loadRemote() {
-  const { manifest: source } = config();
+  const { manifest: source, bundled: bundledRel } = config();
   if (!isLink(source)) return loadLocal();
-  const manifest = await download(source);
-  fs.mkdirSync(path.dirname(cacheFile()), { recursive: true });
-  fs.writeFileSync(cacheFile(), JSON.stringify(manifest), 'utf8');
-  return { ...resolveLinks(manifest, source), offline: false };
+  const bundledData = readBundled(bundledRel);
+  const remoteRaw = await download(source);
+  writeCacheIfFresh(remoteRaw, bundledData);
+  return { ...mergeWithBundled(remoteRaw, bundledData, source), offline: false };
 }
 
 async function load() {
@@ -118,21 +177,26 @@ async function load() {
     return { ...readLocal(source, appDir()), offline: false };
   }
 
+  const bundledData = readBundled(bundledRel);
   try {
-    const manifest = await download(source);
-    fs.mkdirSync(path.dirname(cacheFile()), { recursive: true });
-    fs.writeFileSync(cacheFile(), JSON.stringify(manifest), 'utf8');
-    return { ...resolveLinks(manifest, source), offline: false };
+    const remoteRaw = await download(source);
+    writeCacheIfFresh(remoteRaw, bundledData);
+    return { ...mergeWithBundled(remoteRaw, bundledData, source), offline: false };
   } catch (err) {
-    // No internet: show what we saw last time
+    // No internet: show what we saw last time unless bundled is newer
     if (fs.existsSync(cacheFile())) {
-      const manifest = JSON.parse(fs.readFileSync(cacheFile(), 'utf8'));
-      return { ...resolveLinks(manifest, source), offline: true };
+      try {
+        const cachedRaw = check(JSON.parse(fs.readFileSync(cacheFile(), 'utf8')));
+        if (!bundledData || revisionOf(cachedRaw) >= revisionOf(bundledData.raw)) {
+          return { ...resolveLinks(cachedRaw, source), offline: true };
+        }
+      } catch {
+        // Ignore broken cache
+      }
     }
-    const list = bundled(bundledRel);
-    if (list) return { ...list, offline: false };
+    if (bundledData) return { ...bundledData.resolved, offline: false };
     throw new Error(`Не удалось загрузить список игр: ${err.message}`);
   }
 }
 
-module.exports = { load, loadLocal, loadRemote, bundledDir };
+module.exports = { load, loadLocal, loadRemote, bundledDir, mergeWithBundled, revisionOf, isComingSoon };

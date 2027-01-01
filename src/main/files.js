@@ -10,6 +10,16 @@ function sha1Of(file) {
   return crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex');
 }
 
+function sha1OfAsync(file) {
+  return new Promise((resolve, reject) => {
+    const hash = crypto.createHash('sha1');
+    const stream = fs.createReadStream(file);
+    stream.on('data', chunk => hash.update(chunk));
+    stream.on('end', () => resolve(hash.digest('hex')));
+    stream.on('error', reject);
+  });
+}
+
 // A path from inside an archive must stay inside the folder it is unpacked to
 function inside(base, rel) {
   const target = path.resolve(base, rel);
@@ -22,12 +32,12 @@ function inside(base, rel) {
 // Puts an archive from its address into <file>, or reuses a whole copy that is already there.
 // file: addresses (the dev manifest) are copied, https: ones are downloaded.
 async function fetchArchive({ url, sha1, size }, file, text, report) {
-  if (fs.existsSync(file) && sha1Of(file) === sha1) return file;
+  if (fs.existsSync(file) && await sha1OfAsync(file) === sha1) return file;
 
   if (url.startsWith('file:')) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.copyFileSync(fileURLToPath(url), file);
-    if (sha1Of(file) !== sha1) throw new Error('Файл не совпал с манифестом (sha1)');
+    if (await sha1OfAsync(file) !== sha1) throw new Error('Файл не совпал с манифестом (sha1)');
     return file;
   }
 
@@ -48,11 +58,11 @@ const PART_IDLE_MS = 20000;
 async function fetchPart(url, start, end, target, onBytes) {
   const controller = new AbortController();
   let idle = setTimeout(() => controller.abort(), PART_IDLE_MS);
+  let got = 0;
   try {
     const res = await fetch(url, { headers: { Range: `bytes=${start}-${end}` }, signal: controller.signal });
     if (res.status !== 206) throw Object.assign(new Error(`Сервер ответил ${res.status} на часть файла`), { noRanges: res.status === 200 });
     const chunks = [];
-    let got = 0;
     for await (const chunk of res.body) {
       clearTimeout(idle);
       idle = setTimeout(() => controller.abort(), PART_IDLE_MS);
@@ -61,12 +71,13 @@ async function fetchPart(url, start, end, target, onBytes) {
       onBytes(chunk.length);
     }
     if (got !== end - start + 1) {
-      onBytes(-got);
       throw new Error('Часть файла пришла не целиком');
     }
     fs.writeFileSync(target + '.tmp', Buffer.concat(chunks));
     fs.renameSync(target + '.tmp', target);
   } catch (err) {
+    // Roll back partial bytes so retries do not inflate progress past 100%
+    if (got > 0) onBytes(-got);
     if (controller.signal.aborted) throw new Error('Сервер перестал отвечать');
     throw err;
   } finally {
@@ -84,7 +95,7 @@ async function downloadInParts(url, file, { sha1, size, text, report }) {
   const isDone = p => fs.existsSync(p.target) && fs.statSync(p.target).size === p.end - p.start + 1;
   let received = parts.filter(isDone).reduce((sum, p) => sum + p.end - p.start + 1, 0);
   const onBytes = n => {
-    received += n;
+    received = Math.min(size, Math.max(0, received + n));
     report({ text, progress: received, total: size });
   };
   onBytes(0);
@@ -135,4 +146,4 @@ async function downloadInParts(url, file, { sha1, size, text, report }) {
   fs.rmSync(dir, { recursive: true, force: true });
 }
 
-module.exports = { sha1Of, inside, fetchArchive };
+module.exports = { sha1Of, sha1OfAsync, inside, fetchArchive };

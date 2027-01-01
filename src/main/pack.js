@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const AdmZip = require('adm-zip');
 const { downloadFile } = require('./game');
-const { sha1Of, inside, fetchArchive } = require('./files');
+const { sha1OfAsync, inside, fetchArchive } = require('./files');
 
 const PARALLEL = 4;
 const FILE_ATTEMPTS = 3;
@@ -77,9 +77,12 @@ async function installPack(dirs, map, previous, report = () => {}) {
 
   // What is already in place and correct is not downloaded again
   report({ text: 'Проверяю файлы сборки', progress: 0, total: 0 });
-  const missing = entries.filter(entry => {
+  const missing = [];
+  await pool(entries, 8, async entry => {
     const target = inside(instance, entry.path);
-    return !(fs.existsSync(target) && sha1Of(target) === entry.hashes.sha1);
+    if (!(fs.existsSync(target) && await sha1OfAsync(target) === entry.hashes.sha1)) {
+      missing.push(entry);
+    }
   });
 
   const total = missing.reduce((sum, entry) => sum + (entry.fileSize || 0), 0);

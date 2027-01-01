@@ -530,7 +530,7 @@ function offlineUuid(nick) {
 async function extractNatives(resource, version, options) {
   const root = options.nativeRoot || resource.getNativesRoot(version.id);
   const platform = process.arch === 'ia32' ? 'x86' : process.arch;
-  const natives = version.libraries.filter(lib => lib.isNative || lib.classifier.startsWith('natives'));
+  const natives = version.libraries.filter(lib => lib.isNative || lib.classifier?.startsWith('natives'));
   const jars = natives.map(lib => resource.getLibraryByPath(lib.download.path));
   const stampFile = path.join(root, '.mg-natives.json');
   const stamp = JSON.stringify(jars.map(jar => [path.basename(jar), fs.statSync(jar).size]));
@@ -558,13 +558,68 @@ async function extractNatives(resource, version, options) {
   fs.writeFileSync(stampFile, stamp);
 }
 
+function supportsQuickPlay(mcVersion) {
+  if (!mcVersion) return true;
+  const match = /^(\d+)\.(\d+)/.exec(String(mcVersion).trim());
+  if (!match) return true;
+  const major = Number(match[1]);
+  const minor = Number(match[2]);
+  if (major > 1) return true;
+  return major === 1 && minor >= 20;
+}
+
+function parseServerAddress(server) {
+  const s = String(server).trim();
+  const bracketed = /^\[([^\]]+)\](?::(\d+))?$/.exec(s);
+  if (bracketed) return { host: bracketed[1], port: bracketed[2] || null };
+  const lastColon = s.lastIndexOf(':');
+  if (lastColon > 0 && s.indexOf(':') === lastColon) {
+    const port = s.slice(lastColon + 1);
+    if (/^\d+$/.test(port)) return { host: s.slice(0, lastColon), port };
+  }
+  return { host: s, port: null };
+}
+
+function resolveMinecraftVersion(dirs, versionId, minecraft) {
+  if (minecraft) return minecraft;
+  try {
+    const file = path.join(dirs.game, 'versions', versionId, `${versionId}.json`);
+    const json = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (json.inheritsFrom) return json.inheritsFrom;
+    if (json.id && /^\d+\.\d+/.test(json.id)) return json.id;
+  } catch {
+    // Fall back to versionId naming when JSON is absent
+  }
+  const match = /^(\d+\.\d+(?:\.\d+)?)/.exec(String(versionId || ''));
+  if (match) return match[1];
+  if (/^neoforge-/i.test(String(versionId || ''))) return '1.21';
+  return null;
+}
+
+// Minecraft < 1.20 rejects --quickPlayMultiplayer and uses --server / --port instead
+function buildPlayArgs({ minecraft, world, server } = {}) {
+  const quickPlay = supportsQuickPlay(minecraft);
+  if (server) {
+    const clean = String(server).trim();
+    if (!clean) return [];
+    if (quickPlay) return ['--quickPlayMultiplayer', clean];
+    const { host, port } = parseServerAddress(clean);
+    return port ? ['--server', host, '--port', port] : ['--server', host];
+  }
+  if (world) {
+    return quickPlay ? ['--quickPlaySingleplayer', world] : [];
+  }
+  return [];
+}
+
 // Starts the game in <root>\instances\<map id>. Returns the Java process.
 // With world set, enters that world at once; with server set ("host" or "host:port"), joins that server.
 // The game output is copied to logs\launcher.log in that folder.
-async function start(dirs, { mapId, versionId, javaw, nick, world, server, memoryMb = 4096 }) {
+async function start(dirs, { mapId, versionId, javaw, nick, world, server, memoryMb = 4096, minecraft }) {
   const gamePath = path.join(dirs.instances, mapId);
   fs.mkdirSync(path.join(gamePath, 'logs'), { recursive: true });
   const uuid = offlineUuid(nick);
+  const mcVersion = resolveMinecraftVersion(dirs, versionId, minecraft);
 
   const proc = await launch({
     gamePath,
@@ -579,9 +634,7 @@ async function start(dirs, { mapId, versionId, javaw, nick, world, server, memor
     minMemory: 1024,
     maxMemory: memoryMb,
     // Straight into the map world or the friend's game, past the main menu
-    extraMCArgs: server ? ['--quickPlayMultiplayer', server]
-      : world ? ['--quickPlaySingleplayer', world]
-      : [],
+    extraMCArgs: buildPlayArgs({ minecraft: mcVersion, world, server }),
     prechecks: [
       LaunchPrecheck.checkVersion,
       LaunchPrecheck.checkLibraries,
@@ -631,4 +684,19 @@ function lastCrashReport(dirs, mapId, since) {
   return files[0]?.file || null;
 }
 
-module.exports = { loaderOf, prepare, start, extractNatives, onHostAddress, offlineUuid, lastCrashReport, describeError, errorDetails, downloadFile, dispatcher };
+module.exports = {
+  loaderOf,
+  prepare,
+  start,
+  extractNatives,
+  onHostAddress,
+  offlineUuid,
+  lastCrashReport,
+  describeError,
+  errorDetails,
+  downloadFile,
+  dispatcher,
+  supportsQuickPlay,
+  parseServerAddress,
+  buildPlayArgs,
+};

@@ -1,17 +1,151 @@
 {
   "formatVersion": 1,
+  "catalogRevision": 2,
+  "games": [
+    {
+      "id": "mop",
+      "title": "Mystery Of Pizzaplex",
+      "tagline": "Хоррор-карты с головоломками по мотивам FNaF",
+      "cover": "dist-pack/mop-cover.png",
+      "chapters": [
+        "mop1",
+        "mop2"
+      ],
+      "coverSha1": "b31f9467b24b383897cadf1e37f2f2c92a89aa2d"
+    },
+    {
+      "id": "dead-island",
+      "title": "The Dead Island",
+      "tagline": "Сюжетный хоррор на заброшенном острове в тумане",
+      "cover": "dist-pack/dead-island-cover.png",
+      "chapters": [
+        "dead-island-remastered",
+        "dead-island-2"
+      ],
+      "coverSha1": "ddae5e49e68c48706983ac06d6b62d92d3c3e90b"
+    },
+    {
+      "id": "dark-voids",
+      "title": "DARK VOIDS",
+      "tagline": "Камерный космо-хоррор у границ геометрического разлома",
+      "cover": "dist-pack/dark-voids-cover.png",
+      "chapters": [
+        "dark-voids"
+      ],
+      "coverSha1": "4fa87c4d112fb1e5da70cf407e1543345b84ef4e"
+    }
+  ],
   "maps": [
     {
-      "id": "mop2",
+      "id": "mop1",
+      "comingSoon": false,
       "title": "Mystery Of Pizzaplex",
-      "subtitle": "Глава 2 — The Dark Corners",
-      "description": "После взрыва в конце первой главы вас отбрасывает глубоко под комплекс. Пещера, заброшенная лаборатория Dreams Co. и голос из динамиков, который хочет поиграть.\n\nДемо: акты 1 и 2 из 4.",
-      "players": "1–5 игроков",
-      "tags": ["Хоррор", "Головоломки", "Кооп"],
-      "version": "0.1.0",
+      "subtitle": "Chapter 1 - The Deep Secrets",
+      "chapter": "Chapter 1",
+      "chapterName": "The Deep Secrets",
+      "description": "Ночь в Мега Пиццаплексе. Неоновые залы, аттракционы и аниматроники, которые не должны двигаться.\n\nС этой главы начинается история.",
+      "players": "1-5 игроков",
+      "tags": [
+        "Хоррор",
+        "Головоломки",
+        "Кооп"
+      ],
+      "version": "1.0.1",
+      "minecraft": "1.16.5",
+      "forge": "36.2.34",
+      "cover": "dist-pack/mop1-cover.png",
+      "coverSha1": "746e02f1076401a7332aec20cac47400bc481f4b",
+      "pack": {
+        "url": "dist-pack/mop1-1.0.1.mrpack",
+        "sha1": "0f5139b51946ad17c7d21d03e689768d35e4127b",
+        "size": 263324719
+      },
+      "world": {
+        "url": "dist-pack/mop1-world.zip",
+        "sha1": "73b1c1c76116c505b3c81c9dded1b230dd250194",
+        "size": 64625981,
+        "folder": "MOP1"
+      }
+    },
+    {
+      "id": "mop2",
+      "comingSoon": true,
+      "status": "soon",
+      "title": "Mystery Of Pizzaplex",
+      "subtitle": "Chapter 2 - The Dark Corners",
+      "chapter": "Chapter 2",
+      "chapterName": "The Dark Corners",
+      "description": "После взрыва в финале первой главы пол проваливается, и вы оказываетесь на старых подземных ярусах под комплексом. Сырая пещера, брошенные цеха лаборатории Dreams Co. и спокойный голос из хрипящих динамиков, который предлагает сыграть по его правилам.\n\nВторая глава готовится к релизу.",
+      "players": "1-5 игроков",
+      "tags": [
+        "Хоррор",
+        "Головоломки",
+        "Кооп"
+      ],
       "minecraft": "1.21.1",
       "neoforge": "21.1.252",
-      "cover": "../pack/cover.png",
+      "cover": "dist-pack/mop2-cover.png",
+      "coverSha1": "e7fc78cee67ec026eb49be470a2a51e3d785ff1a",
+      "pack": null,
+      "world": null
+    },
+    {
+      "id": "dead-island-remastered",
+      "comingSoon": true,
+      "status": "soon",
+      "title": "The Dead Island",
+      "subtitle": "REMASTERED",
+      "chapter": "REMASTERED",
+      "chapterName": "The Dead Island REMASTERED",
+      "description": "Катер глохнет у гнилого причала, берег тонет в холодном тумане, а с высокой скалы до сих пор мигает радиовышка. Полностью пересобранная первая глава: обновленные декорации побережья, новый свет, переработанные маршруты и записи тех, кто пытался уплыть с острова раньше вас.",
+      "players": "1-5 игроков",
+      "tags": [
+        "Хоррор",
+        "Выживание",
+        "Кооп"
+      ],
+      "cover": "dist-pack/dead-island-remastered-cover.png",
+      "coverSha1": "ed386c89944c72a06d46e43be3c576374740ab89",
+      "pack": null,
+      "world": null
+    },
+    {
+      "id": "dead-island-2",
+      "comingSoon": true,
+      "status": "soon",
+      "title": "The Dead Island",
+      "subtitle": "Chapter 2",
+      "chapter": "Chapter 2",
+      "chapterName": "The Dead Island Chapter 2",
+      "description": "Тропа от берега уводит в чащу, где среди поваленных сосен прячутся бетонные оголовки старого военного сектора. Аварийный свет у гермодверей все еще горит красным, генераторы внизу гудят, а следы на мокром бетоне совсем свежие.",
+      "players": "1-5 игроков",
+      "tags": [
+        "Хоррор",
+        "Исследование",
+        "Кооп"
+      ],
+      "cover": "dist-pack/dead-island-2-cover.png",
+      "coverSha1": "02e1ce58624f136d288fedaddfbe1d959b57158c",
+      "pack": null,
+      "world": null
+    },
+    {
+      "id": "dark-voids",
+      "comingSoon": true,
+      "status": "soon",
+      "title": "DARK VOIDS",
+      "subtitle": "Новый проект студии",
+      "chapter": "СКОРО",
+      "chapterName": "DARK VOIDS",
+      "description": "Вокруг только черная бездна, зависшие в пустоте каменные монолиты и холодное алое свечение геометрического разлома. Новый камерный проект MINI Games Studio про тишину, искаженное пространство и шаг в неизвестность.",
+      "players": "1-5 игроков",
+      "tags": [
+        "Космо-хоррор",
+        "Атмосфера",
+        "Головоломки"
+      ],
+      "cover": "dist-pack/dark-voids-cover.png",
+      "coverSha1": "4fa87c4d112fb1e5da70cf407e1543345b84ef4e",
       "pack": null,
       "world": null
     }

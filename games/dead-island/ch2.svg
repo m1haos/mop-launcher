@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="forestBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050709"/>
+      <stop offset="0.48" stop-color="#0d1519"/>
+      <stop offset="0.78" stop-color="#0b1013"/>
+      <stop offset="1" stop-color="#040507"/>
+    </linearGradient>
+    <radialGradient id="redFog" cx="0.71" cy="0.52" r="0.46">
+      <stop offset="0" stop-color="#ff3322" stop-opacity="0.46"/>
+      <stop offset="0.42" stop-color="#b82518" stop-opacity="0.22"/>
+      <stop offset="0.78" stop-color="#4d1410" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#050709" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="strobeLamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe6de" stop-opacity="1"/>
+      <stop offset="0.2" stop-color="#ff4833" stop-opacity="0.92"/>
+      <stop offset="0.55" stop-color="#d8402f" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#d8402f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="concrete" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3035"/>
+      <stop offset="0.5" stop-color="#1d2024"/>
+      <stop offset="1" stop-color="#101215"/>
+    </linearGradient>
+    <linearGradient id="bunkerRecess" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17191d"/>
+      <stop offset="1" stop-color="#090a0c"/>
+    </linearGradient>
+    <linearGradient id="doorSpill" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ff3b2a" stop-opacity="0.68"/>
+      <stop offset="0.55" stop-color="#d8402f" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#d8402f" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="leftShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#040507" stop-opacity="0.95"/>
+      <stop offset="0.48" stop-color="#040507" stop-opacity="0.78"/>
+      <stop offset="0.76" stop-color="#040507" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#040507" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.58" cy="0.48" r="0.76">
+      <stop offset="0.54" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.88"/>
+    </radialGradient>
+    <pattern id="hazard" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="26" height="26" fill="#17181a"/>
+      <rect width="13" height="26" fill="#9e6d20"/>
+    </pattern>
+    <filter id="concreteNoise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.04" numOctaves="4" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.14  0 0 0 0 0.15  0 0 0 0 0.16  0 0 0 1.2 -0.45"/>
+    </filter>
+    <filter id="blur34" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="34"/></filter>
+    <filter id="blur14" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.88"/>
+    </filter>
+  </defs>
+
+  <!-- Deep island forest night sky -->
+  <rect width="1280" height="720" fill="url(#forestBg)"/>
+
+  <!-- Distant misty pine forest silhouettes deep inland -->
+  <g fill="#091115" opacity="0.85">
+    <rect x="460" y="0" width="18" height="480"/>
+    <rect x="536" y="0" width="24" height="490"/>
+    <rect x="618" y="0" width="20" height="460"/>
+    <rect x="1148" y="0" width="26" height="510"/>
+    <rect x="1218" y="0" width="32" height="530"/>
+    <path d="M420 260 L468 120 L516 260 L488 260 L548 96 L604 260 Z"/>
+    <path d="M1110 240 L1160 88 L1212 240 L1188 240 L1240 104 L1280 230 V320 H1110 Z"/>
+  </g>
+
+  <!-- Cold upper mist drifting through trees -->
+  <ellipse cx="860" cy="180" rx="460" ry="70" fill="#6f9496" opacity="0.11" filter="url(#blur34)"/>
+
+  <!-- Red emergency fog aura behind and inside the bunker ruins -->
+  <rect width="1280" height="720" fill="url(#redFog)"/>
+
+  <!-- Overgrown hillside earth mound swallowing the bunker -->
+  <path d="M510 556 L568 446 L618 356 L666 226 L732 178 L836 160 L968 164 L1068 192 L1144 264 L1204 396 L1264 556 Z" fill="#0a0e11"/>
+
+  <!-- Brutalist sunken concrete bunker ruins -->
+  <g filter="url(#shadow)">
+    <!-- Angled concrete wing walls -->
+    <polygon points="596,554 662,258 718,258 698,554" fill="#16191d"/>
+    <polygon points="1186,554 1120,264 1064,264 1084,554" fill="#14171b"/>
+    <!-- Heavy reinforced concrete brow lintel with fractures -->
+    <polygon points="652,208 1130,212 1112,276 670,276" fill="url(#concrete)"/>
+    <rect x="670" y="212" width="442" height="62" filter="url(#concreteNoise)" opacity="0.35"/>
+    <!-- Cracks and exposed rebar on right concrete corner -->
+    <path d="M1046 212 L1032 244 L1048 262 L1038 276" fill="none" stroke="#08090b" stroke-width="3"/>
+    <polygon points="1102,212 1130,212 1122,244 1094,228" fill="#0a0e11"/>
+    <line x1="1096" y1="220" x2="1122" y2="224" stroke="#454950" stroke-width="2"/>
+    <line x1="1102" y1="228" x2="1126" y2="233" stroke="#454950" stroke-width="2"/>
+
+    <!-- Faded weathered hazard stripe & stencil code -->
+    <rect x="706" y="264" width="370" height="12" fill="url(#hazard)" opacity="0.65"/>
+    <text x="891" y="249" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#8d939c" opacity="0.72" letter-spacing="6">БУНКЕР 04</text>
+
+    <!-- Recessed bunker portal frame -->
+    <rect x="698" y="276" width="386" height="278" fill="url(#bunkerRecess)"/>
+    <rect x="730" y="298" width="322" height="256" fill="#07080a" stroke="#282c32" stroke-width="4"/>
+
+    <!-- Heavy steel blast doors forced partway open -->
+    <!-- Left blast door leaf -->
+    <rect x="734" y="302" width="136" height="250" fill="#1f2328"/>
+    <line x1="734" y1="382" x2="870" y2="382" stroke="#0c0e10" stroke-width="3"/>
+    <line x1="734" y1="468" x2="870" y2="468" stroke="#0c0e10" stroke-width="3"/>
+    <rect x="846" y="398" width="14" height="54" rx="2" fill="#2f343b" stroke="#111317" stroke-width="2"/>
+    <!-- Right blast door leaf (jammed slightly askew) -->
+    <rect x="916" y="302" width="132" height="250" fill="#1b1e23"/>
+    <line x1="916" y1="382" x2="1048" y2="382" stroke="#0c0e10" stroke-width="3"/>
+    <line x1="916" y1="468" x2="1048" y2="468" stroke="#0c0e10" stroke-width="3"/>
+
+    <!-- Open doorway gap flooding crimson emergency light from underground stairs -->
+    <rect x="870" y="302" width="46" height="250" fill="#2b0806"/>
+    <!-- Concrete steps descending into the red glow -->
+    <g fill="#59120e">
+      <rect x="870" y="484" width="46" height="10"/>
+      <rect x="870" y="502" width="46" height="12"/>
+      <rect x="870" y="522" width="46" height="14"/>
+      <rect x="870" y="542" width="46" height="12"/>
+    </g>
+    <rect x="874" y="302" width="38" height="250" fill="#ff3b2a" opacity="0.48" filter="url(#blur14)"/>
+    <!-- Sharp crimson rim highlights on inner edges of forced blast doors -->
+    <rect x="867" y="302" width="3" height="250" fill="#ff7866" opacity="0.9"/>
+    <rect x="916" y="302" width="3" height="250" fill="#ff7866" opacity="0.85"/>
+  </g>
+
+  <!-- Hanging roots & vines draping over the ruined concrete brow -->
+  <g stroke="#080c0e" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M726 180 Q734 226 722 268"/>
+    <path d="M740 176 Q748 212 744 246"/>
+    <path d="M1020 178 Q1010 228 1024 282"/>
+    <path d="M1036 184 Q1032 218 1042 252"/>
+  </g>
+
+  <!-- Caged red emergency lamps on the bunker facade (left burning bright, right flickering dim) -->
+  <circle cx="716" cy="242" r="108" fill="url(#strobeLamp)"/>
+  <circle cx="716" cy="242" r="10" fill="#ff5440"/>
+  <circle cx="716" cy="242" r="4.5" fill="#ffe8e0"/>
+  <!-- Flickering damaged right lamp -->
+  <circle cx="1066" cy="244" r="46" fill="url(#strobeLamp)" opacity="0.42"/>
+  <circle cx="1066" cy="244" r="7" fill="#7a221a"/>
+  <circle cx="1064" cy="243" r="2.5" fill="#ff6a55" opacity="0.8"/>
+
+  <!-- Muddy cracked concrete apron & puddles in front of bunker -->
+  <path d="M0 552 L1280 548 V720 H0 Z" fill="#06080a"/>
+
+  <!-- Volumetric crimson floor spill from the open bunker hatch -->
+  <polygon points="870,552 916,552 1046,720 732,720" fill="url(#doorSpill)" filter="url(#blur14)"/>
+  <ellipse cx="716" cy="612" rx="26" ry="56" fill="#d8402f" opacity="0.24" filter="url(#blur14)"/>
+
+  <!-- Wet puddle rims reflecting red light -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M768 606 Q846 596 932 608 T1064 604" stroke="#ff523d" stroke-opacity="0.30" stroke-width="2"/>
+    <path d="M736 646 Q836 636 948 648 T1110 642" stroke="#ff523d" stroke-opacity="0.18" stroke-width="1.6"/>
+  </g>
+
+  <!-- Tilted barbed-wire perimeter post in right foreground -->
+  <g stroke="#090c0f" fill="none">
+    <line x1="1156" y1="436" x2="1136" y2="636" stroke-width="8"/>
+    <line x1="1156" y1="436" x2="1178" y2="412" stroke-width="5"/>
+    <path d="M1070 462 Q1116 476 1152 458 Q1216 472 1280 454" stroke="#1e242a" stroke-width="1.6"/>
+    <path d="M1082 496 Q1122 508 1148 492 Q1214 504 1280 490" stroke="#1e242a" stroke-width="1.6"/>
+  </g>
+
+  <!-- Thick low-lying ground fog tinted crimson around the ruins -->
+  <g filter="url(#blur34)">
+    <ellipse cx="890" cy="548" rx="340" ry="48" fill="#d94b3b" opacity="0.22"/>
+    <ellipse cx="640" cy="566" rx="320" ry="46" fill="#7d999c" opacity="0.12"/>
+    <ellipse cx="1120" cy="560" rx="260" ry="44" fill="#9c4238" opacity="0.15"/>
+  </g>
+
+  <!-- Dark foreground tree trunk & branches framing right edge -->
+  <path d="M1280 0 V720 H1228 L1244 520 L1224 330 L1248 150 L1226 0 Z" fill="#030405"/>
+
+  <!-- Left shade gradient for chapter typography -->
+  <rect x="0" y="0" width="820" height="720" fill="url(#leftShade)"/>
+
+  <!-- Chapter cover typography aligned with studio template -->
+  <g font-family="Bahnschrift, 'Arial Narrow', sans-serif" filter="url(#shadow)">
+    <text x="72" y="426" font-size="36" font-weight="600" fill="#cfc9bd" letter-spacing="14">THE</text>
+    <text x="68" y="524" font-size="104" font-weight="700" fill="#efe9dd" letter-spacing="4">DEAD ISLAND</text>
+    <rect x="72" y="552" width="64" height="4" fill="#d8402f"/>
+    <text x="152" y="561" font-size="26" font-weight="600" fill="#e66756" letter-spacing="4">ГЛУБЖЕ НА ОСТРОВЕ</text>
+    <text x="72" y="618" font-size="40" font-weight="700" fill="#f2b134" letter-spacing="7">CHAPTER 2</text>
+  </g>
+
+  <rect width="1280" height="720" fill="url(#vignette)"/>
+</svg>

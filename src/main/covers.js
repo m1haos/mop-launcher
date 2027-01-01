@@ -20,6 +20,20 @@ function findBundled(dir, sha1) {
   return null;
 }
 
+function resolveBundledRelative(cover, bundledDir) {
+  if (!bundledDir || !cover || /^(https?|file):/i.test(cover)) return null;
+  const candidate = path.resolve(bundledDir, cover);
+  return fs.existsSync(candidate) ? candidate : null;
+}
+
+function coverExt(cover) {
+  try {
+    return path.extname(new URL(cover).pathname) || '.png';
+  } catch {
+    return path.extname(cover) || '.png';
+  }
+}
+
 async function saveRemote(url, target, sha1) {
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(120000) });
@@ -36,18 +50,47 @@ async function saveRemote(url, target, sha1) {
 
 // Returns the URL to show now
 function localCover(map, cacheDir, bundledDir) {
-  if (!map.cover || !map.coverSha1) return map.cover;
-  const ext = path.extname(new URL(map.cover).pathname) || '.png';
+  if (!map?.cover) return map?.cover || null;
+
+  if (!map.coverSha1) {
+    const rel = resolveBundledRelative(map.cover, bundledDir);
+    if (rel) return pathToFileURL(rel).href;
+    if (map.cover.startsWith('file:')) {
+      try {
+        const localFile = fileURLToPath(map.cover);
+        if (fs.existsSync(localFile)) return map.cover;
+      } catch {
+        return null;
+      }
+    }
+    return map.cover;
+  }
+
+  const ext = coverExt(map.cover);
   const cached = path.join(cacheDir, `${map.coverSha1}${ext}`);
   if (fs.existsSync(cached)) return pathToFileURL(cached).href;
 
-  const local = map.cover.startsWith('file:') ? fileURLToPath(map.cover) : findBundled(bundledDir, map.coverSha1);
+  let local = null;
+  if (map.cover.startsWith('file:')) {
+    try {
+      const candidate = fileURLToPath(map.cover);
+      if (fs.existsSync(candidate)) local = candidate;
+    } catch {
+      local = null;
+    }
+  } else {
+    local = resolveBundledRelative(map.cover, bundledDir) || findBundled(bundledDir, map.coverSha1);
+  }
+
   if (local) {
     fs.mkdirSync(cacheDir, { recursive: true });
     fs.copyFileSync(local, cached);
     return pathToFileURL(cached).href;
   }
-  saveRemote(map.cover, cached, map.coverSha1);
+
+  if (/^https?:\/\//i.test(map.cover)) {
+    saveRemote(map.cover, cached, map.coverSha1);
+  }
   return map.cover;
 }
 

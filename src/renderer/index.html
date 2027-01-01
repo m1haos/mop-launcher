@@ -3,46 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; img-src 'self' file: https: data:; media-src 'self' file:; style-src 'self'; script-src 'self'">
+        content="default-src 'self'; img-src 'self' file: https: data:; media-src 'self' file:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'">
   <title>MG Launcher</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="bar">
-    <div class="brand">
-      <img class="brand-mark" src="assets/brand.png" alt="">
-      <span>MG Launcher</span>
+  <div class="bg-stage" aria-hidden="true">
+    <div id="bg-base" class="bg-layer bg-base"></div>
+    <div id="bg-backdrop-a" class="bg-layer bg-backdrop"></div>
+    <div id="bg-backdrop-b" class="bg-layer bg-backdrop"></div>
+    <div class="bg-vignette"></div>
+    <div class="bg-grain"></div>
+  </div>
+
+  <header class="titlebar">
+    <div class="titlebar-left">
+      <button id="brand-home" class="brand" type="button" title="На главную">
+        <img class="brand-mark" src="assets/brand.png" alt="">
+        <span class="brand-name">MG Launcher</span>
+      </button>
+      <span id="app-version" class="brand-version" hidden></span>
+      <span id="app-indicator" class="brand-indicator" title="Онлайн">
+        <i class="lamp"></i>
+        <span class="brand-indicator-text"></span>
+      </span>
     </div>
-    <div class="bar-right">
+
+    <div class="titlebar-right">
       <div id="music" class="music" hidden>
-        <button id="music-toggle" class="music-toggle" type="button" aria-pressed="true" title="Музыка">
+        <button id="music-toggle" class="icon-btn music-toggle" type="button" aria-pressed="true" title="Выключить музыку">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path class="speaker" d="M4 9h4l5-4v14l-5-4H4Z" />
-            <path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
-            <path class="cross" d="m16.5 9.5 5 5m0-5-5 5" />
+            <path class="speaker" d="M4 9.5h3.8L13 5v14l-5.2-4.5H4Z" />
+            <path class="waves" d="M16.2 8.8a4.8 4.8 0 0 1 0 6.4M18.8 6.4a8.2 8.2 0 0 1 0 11.2" />
+            <path class="cross" d="m16.2 9.2 5 5.6m0-5.6-5 5.6" />
           </svg>
         </button>
         <input id="music-volume" class="music-volume" type="range" min="0" max="100" step="1" aria-label="Громкость музыки">
       </div>
-      <button id="nick-chip" class="nick-chip" type="button" hidden>
-        <span class="nick-chip-label">Ник</span>
+
+      <button id="nick-chip" class="nick-chip" type="button" hidden title="Сменить ник">
+        <svg class="nick-icon" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="10" cy="6.6" r="3.2" />
+          <path d="M4.2 16.5c.8-3 3-4.7 5.8-4.7s5 1.7 5.8 4.7" />
+        </svg>
         <span id="nick-value" class="nick-chip-value"></span>
       </button>
+
+      <button id="settings-btn" class="icon-btn" type="button" title="Настройки" aria-label="Настройки">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+        </svg>
+      </button>
+
+      <span class="titlebar-sep" aria-hidden="true"></span>
+
+      <div class="win-controls">
+        <button id="win-min" class="win-btn" type="button" title="Свернуть" aria-label="Свернуть">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" /></svg>
+        </button>
+        <button id="win-max" class="win-btn" type="button" title="Развернуть" aria-label="Развернуть">
+          <svg class="icon-maximize" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1" /></svg>
+          <svg class="icon-restore" viewBox="0 0 12 12" aria-hidden="true">
+            <rect x="2" y="3.8" width="6.2" height="6.2" rx="1" />
+            <path d="M4.2 3.8V2.5a.8.8 0 0 1 .8-.8h4.5a.8.8 0 0 1 .8.8V7a.8.8 0 0 1-.8.8H8.2" />
+          </svg>
+        </button>
+        <button id="win-close" class="win-btn win-btn-close" type="button" title="Закрыть" aria-label="Закрыть">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" /></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="view" class="view"></main>
 
-  <dialog id="nick-dialog" class="nick-dialog">
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Nick dialog -->
+  <dialog id="nick-dialog" class="modal">
     <form id="nick-form" method="dialog" novalidate>
-      <h2>Как тебя звать в игре?</h2>
-      <p class="nick-help">Этот ник увидят друзья в совместной игре. Его можно поменять потом.</p>
+      <div class="modal-head">
+        <h2>Как тебя звать в игре?</h2>
+        <p class="modal-sub">Этот ник увидят друзья в совместной игре. Его можно поменять потом в настройках.</p>
+      </div>
       <label class="field">
-        <span class="field-label">Ник</span>
+        <span class="field-label">Ник игрока</span>
         <input id="nick-input" name="nick" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Например, Freddy_42">
       </label>
       <p id="nick-error" class="field-error" role="alert"></p>
-      <p class="field-hint">3–16 символов: латинские буквы, цифры и _</p>
+      <p class="field-hint">3-16 символов: латинские буквы, цифры и _</p>
       <div class="dialog-actions">
         <button id="nick-cancel" class="btn-quiet" type="button">Отмена</button>
         <button class="btn-push" type="submit"><span>Сохранить</span></button>
@@ -50,66 +100,265 @@
     </form>
   </dialog>
 
+  <!-- Join friend dialog -->
+  <dialog id="join-dialog" class="modal">
+    <form id="join-form" method="dialog" novalidate>
+      <div class="modal-head">
+        <h2>Подключиться к другу</h2>
+        <p class="modal-sub">Введи адрес сервера, который друг получил после создания лобби.</p>
+      </div>
+      <label class="field">
+        <span class="field-label">Адрес сервера</span>
+        <div class="input-row">
+          <input id="join-input" name="server" maxlength="128" autocomplete="off" spellcheck="false" placeholder="Например, swift-fox.e4mc.link">
+          <button id="join-paste" class="btn-surface" type="button">Вставить</button>
+        </div>
+      </label>
+      <p id="join-error" class="field-error" role="alert"></p>
+      <p class="field-hint">Подходит адрес e4mc или IP с портом (например, 192.168.1.5:25565).</p>
+      <div class="dialog-actions">
+        <button id="join-cancel" class="btn-quiet" type="button">Отмена</button>
+        <button class="btn-push" type="submit"><span>Подключиться</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings dialog -->
+  <dialog id="settings-dialog" class="modal modal-wide">
+    <form id="settings-form" method="dialog" novalidate>
+      <div class="modal-head">
+        <h2>Настройки лаунчера</h2>
+        <p class="modal-sub">Профиль, память для Minecraft, звук и файлы каталога.</p>
+      </div>
+
+      <div class="settings-sections">
+        <div class="settings-group">
+          <h3 class="settings-group-title">Профиль</h3>
+          <label class="field">
+            <span class="field-label">Ник в игре</span>
+            <input id="set-nick" name="nick" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Например, Freddy_42">
+          </label>
+          <p id="set-nick-error" class="field-error" role="alert"></p>
+          <p class="field-hint">3-16 символов: латинские буквы, цифры и _</p>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-row-head">
+            <h3 class="settings-group-title">Оперативная память (RAM)</h3>
+            <span id="set-ram-value" class="ram-readout">4096 МБ (4.0 ГБ)</span>
+          </div>
+          <input id="set-ram" class="range-input" type="range" min="2048" max="8192" step="256" aria-label="Выделенная память RAM">
+          <div class="ram-meta">
+            <span id="set-ram-total" class="ram-total">Всего на ПК: -</span>
+            <button id="set-ram-rec" class="ram-rec-btn" type="button">Рекомендуется: 4096 МБ</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="settings-group-title">Звук</h3>
+          <div class="settings-inline">
+            <label class="toggle-row" for="set-music">
+              <span>Музыка в лаунчере</span>
+              <input id="set-music" class="switch" type="checkbox">
+            </label>
+            <div class="settings-vol">
+              <span class="field-label">Громкость</span>
+              <input id="set-music-vol" class="range-input" type="range" min="0" max="100" step="1" aria-label="Громкость музыки в настройках">
+              <span id="set-music-vol-val" class="vol-readout">75%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="settings-group-title">Файлы и каталог</h3>
+          <div class="path-row">
+            <code id="set-game-root" class="path-box">-</code>
+            <button id="set-open-root" class="btn-surface" type="button">Открыть папку</button>
+          </div>
+          <div class="settings-tools">
+            <button id="set-refresh" class="btn-surface" type="button">Обновить список карт</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <span id="set-version" class="dialog-version">MG Launcher</span>
+        <div class="dialog-actions">
+          <button id="set-cancel" class="btn-quiet" type="button">Отмена</button>
+          <button class="btn-push" type="submit"><span>Сохранить</span></button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmation dialog -->
+  <dialog id="confirm-dialog" class="modal">
+    <form id="confirm-form" method="dialog">
+      <div class="modal-head">
+        <h2 id="confirm-title">Подтверждение</h2>
+        <p id="confirm-text" class="modal-sub"></p>
+      </div>
+      <div class="dialog-actions">
+        <button id="confirm-cancel" class="btn-quiet" type="button">Отмена</button>
+        <button id="confirm-ok" class="btn-danger" type="submit">Подтвердить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Library screen -->
   <template id="tpl-library">
     <section class="library">
-      <div class="studio">
-        <img class="studio-logo" src="assets/studio-logo.png" alt="MINI Games Studio">
-        <p class="studio-text">Сюжетные карты для Minecraft: хоррор, головоломки, игра с друзьями.</p>
+      <div class="library-hero">
+        <div class="studio">
+          <img class="studio-logo" src="assets/studio-logo.png" alt="MINI Games Studio">
+          <div class="studio-copy">
+            <p class="studio-text">Сюжетные карты для Minecraft: хоррор, головоломки и кооператив с друзьями.</p>
+            <div class="catalog-stats">
+              <span class="stat-pill stat-ready"><i class="stat-dot"></i><span class="stat-ready-text"></span></span>
+              <span class="stat-pill stat-soon"><i class="stat-dot"></i><span class="stat-soon-text"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="library-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Фильтр проектов">
+            <button class="filter-tab" type="button" role="tab" data-filter="all" aria-selected="true">
+              Все <span class="filter-count" data-count="all">0</span>
+            </button>
+            <button class="filter-tab" type="button" role="tab" data-filter="playable" aria-selected="false">
+              Доступные <span class="filter-count" data-count="playable">0</span>
+            </button>
+            <button class="filter-tab" type="button" role="tab" data-filter="soon" aria-selected="false">
+              Скоро <span class="filter-count" data-count="soon">0</span>
+            </button>
+          </div>
+          <button class="btn-surface btn-refresh" type="button" title="Обновить список карт">
+            <svg class="refresh-icon" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M16.5 10a6.5 6.5 0 1 1-1.7-4.4M16.5 3.5v3.2h-3.2" />
+            </svg>
+            <span>Обновить</span>
+          </button>
+        </div>
       </div>
-      <h1 class="library-title">Наши проекты</h1>
+
+      <div class="offline-banner" hidden>
+        <i class="offline-dot"></i>
+        <span>Нет связи с сервером: показан сохраненный список с прошлого запуска.</span>
+      </div>
+
       <ul class="library-grid"></ul>
+      <p class="library-empty" hidden>По этому фильтру проектов пока нет.</p>
     </section>
   </template>
 
+  <!-- Project card -->
   <template id="tpl-card">
-    <li>
-      <button class="card" type="button">
-        <img class="card-cover" alt="">
-        <span class="card-label">
-          <span class="card-title"></span>
-          <span class="card-subtitle"></span>
-        </span>
-        <span class="card-state"><i class="lamp"></i><span class="card-state-text"></span></span>
-      </button>
+    <li class="card-slot">
+      <article class="card" tabindex="0" role="button">
+        <div class="card-media">
+          <img class="card-cover" alt="">
+          <div class="card-scrim"></div>
+          <span class="card-badge"></span>
+          <span class="card-live"><i class="lamp"></i></span>
+        </div>
+        <div class="card-body">
+          <div class="card-head">
+            <h2 class="card-title"></h2>
+            <p class="card-tagline"></p>
+          </div>
+          <div class="card-chapters"></div>
+        </div>
+      </article>
     </li>
   </template>
 
+  <!-- Game / Chapter page -->
   <template id="tpl-game">
     <section class="game">
-      <button class="back" type="button">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
-        Все проекты
-      </button>
+      <div class="game-top">
+        <button class="back" type="button" title="Все проекты (Alt+Стрелка влево)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5" /></svg>
+          <span>Все проекты</span>
+        </button>
+      </div>
+
       <div class="game-head">
         <h1 class="game-name"></h1>
         <p class="game-tagline"></p>
       </div>
-      <div class="chapters" role="tablist" aria-label="Главы"></div>
+
+      <div class="chapters" role="tablist" aria-label="Главы проекта"></div>
+
       <div class="game-body">
-        <div class="game-cover"><img alt=""></div>
+        <div class="game-media-col">
+          <div class="game-cover">
+            <img alt="">
+            <span class="game-cover-badge" hidden></span>
+          </div>
+
+          <div class="map-manage" hidden>
+            <div class="map-manage-info">
+              <span class="map-manage-label">Установлена</span>
+              <span class="map-disk-size">На диске: ...</span>
+            </div>
+            <div class="map-manage-actions">
+              <button class="btn-surface btn-sm btn-open-folder" type="button">Папка игры</button>
+              <button class="btn-surface btn-sm btn-reset-world" type="button">Сбросить мир</button>
+              <button class="btn-surface btn-sm btn-danger-ghost btn-uninstall" type="button">Удалить карту</button>
+            </div>
+          </div>
+        </div>
+
         <div class="game-info">
           <h2 class="game-title"></h2>
           <p class="game-subtitle"></p>
           <ul class="game-facts"></ul>
           <div class="game-desc"></div>
+
           <div class="game-actions">
-            <div class="game-buttons">
-              <button class="btn-push btn-play" type="button"><span>Установить</span></button>
-            </div>
-            <div class="graphics" hidden>
-              <span class="graphics-label">Графика</span>
-              <div class="graphics-options" role="radiogroup" aria-label="Графика"></div>
-              <p class="graphics-hint"></p>
-            </div>
-            <div class="progress" hidden><div class="progress-fill"></div></div>
-            <p class="game-status" role="status"></p>
-            <div class="host-panel" hidden>
-              <p class="host-hint">Позвать друзей: в меню игры «Играть» → «Создать лобби». Адрес для друзей появится здесь.</p>
-              <div class="host-address" hidden>
-                <span class="host-address-label">Адрес для друзей</span>
-                <code class="host-address-value"></code>
-                <button class="btn-quiet host-copy" type="button">Копировать</button>
+            <div class="playable-actions">
+              <div class="game-buttons">
+                <button class="btn-push btn-play" type="button"><span>Установить</span></button>
+                <button class="btn-secondary btn-join" type="button" hidden>
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M8.5 11.5a4 4 0 0 1 0-5.6l1.8-1.8a4 4 0 0 1 5.6 5.6l-1 1M11.5 8.5a4 4 0 0 1 0 5.6l-1.8 1.8a4 4 0 0 1-5.6-5.6l1-1" />
+                  </svg>
+                  <span>Подключиться к другу</span>
+                </button>
               </div>
+
+              <div class="progress-wrap" hidden>
+                <div class="progress"><div class="progress-fill"></div></div>
+                <span class="progress-pct"></span>
+              </div>
+
+              <p class="game-status" role="status"></p>
+
+              <div class="graphics" hidden>
+                <span class="graphics-label">Графика</span>
+                <div class="graphics-options" role="radiogroup" aria-label="Уровень графики"></div>
+                <p class="graphics-hint"></p>
+              </div>
+
+              <div class="host-panel" hidden>
+                <p class="host-hint">Позвать друзей: в меню игры выбери "Играть" -> "Создать лобби". Адрес для друзей появится здесь.</p>
+                <div class="host-address" hidden>
+                  <span class="host-address-label">Адрес для друзей</span>
+                  <div class="host-address-row">
+                    <code class="host-address-value"></code>
+                    <button class="btn-surface btn-sm host-copy" type="button">Копировать</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="soon-card" hidden>
+              <div class="soon-card-top">
+                <span class="soon-pill">В разработке</span>
+                <h3 class="soon-title">Скоро выйдет</h3>
+              </div>
+              <p class="soon-note">Файлы карты еще готовятся к релизу. Как только выйдет обновление, здесь появится кнопка установки.</p>
+              <button class="btn-soon" type="button" disabled>СКОРО</button>
             </div>
           </div>
         </div>
@@ -117,6 +366,7 @@
     </section>
   </template>
 
+  <!-- Error screen -->
   <template id="tpl-error">
     <section class="notice">
       <h1>Список игр не загрузился</h1>

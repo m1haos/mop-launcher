@@ -9,6 +9,25 @@
         "mop1",
         "mop2"
       ]
+    },
+    {
+      "id": "dead-island",
+      "title": "The Dead Island",
+      "tagline": "Сюжетный хоррор на заброшенном острове в тумане",
+      "cover": "games/dead-island/cover.png",
+      "chapters": [
+        "dead-island-remastered",
+        "dead-island-2"
+      ]
+    },
+    {
+      "id": "dark-voids",
+      "title": "DARK VOIDS",
+      "tagline": "Камерный космо-хоррор у границ геометрического разлома",
+      "cover": "games/dark-voids/cover.png",
+      "chapters": [
+        "dark-voids"
+      ]
     }
   ]
 }

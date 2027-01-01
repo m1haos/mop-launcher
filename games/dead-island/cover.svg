@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04080c"/>
+      <stop offset="0.32" stop-color="#0b1820"/>
+      <stop offset="0.54" stop-color="#173239"/>
+      <stop offset="0.64" stop-color="#4e3722"/>
+      <stop offset="0.70" stop-color="#9e6628"/>
+      <stop offset="0.75" stop-color="#2c241f"/>
+      <stop offset="1" stop-color="#060a0d"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13252a"/>
+      <stop offset="0.22" stop-color="#0c191e"/>
+      <stop offset="0.65" stop-color="#070e12"/>
+      <stop offset="1" stop-color="#030507"/>
+    </linearGradient>
+    <radialGradient id="sunsetGlow" cx="0.62" cy="0.60" r="0.48">
+      <stop offset="0" stop-color="#f2b134" stop-opacity="0.55"/>
+      <stop offset="0.38" stop-color="#c97a28" stop-opacity="0.26"/>
+      <stop offset="0.75" stop-color="#3fb8af" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#0b1820" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tealHaze" cx="0.30" cy="0.46" r="0.52">
+      <stop offset="0" stop-color="#3fb8af" stop-opacity="0.22"/>
+      <stop offset="0.6" stop-color="#1e4d52" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#071015" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="beaconCore" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff8e3" stop-opacity="1"/>
+      <stop offset="0.22" stop-color="#f2b134" stop-opacity="0.88"/>
+      <stop offset="0.55" stop-color="#d98726" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#d98726" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beamLeft" x1="1" y1="0.3" x2="0" y2="0.7">
+      <stop offset="0" stop-color="#fff3d1" stop-opacity="0.46"/>
+      <stop offset="0.35" stop-color="#f2b134" stop-opacity="0.20"/>
+      <stop offset="0.78" stop-color="#3fb8af" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#3fb8af" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamRight" x1="0" y1="0.4" x2="1" y2="0.55">
+      <stop offset="0" stop-color="#fff3d1" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#f2b134" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#f2b134" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pierLamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d4fffb" stop-opacity="0.95"/>
+      <stop offset="0.25" stop-color="#3fb8af" stop-opacity="0.65"/>
+      <stop offset="0.65" stop-color="#226e6a" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#226e6a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waterAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2b134" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#c97d24" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#c97d24" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="waterTeal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3fb8af" stop-opacity="0.34"/>
+      <stop offset="0.6" stop-color="#3fb8af" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#3fb8af" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bottomShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.38" stop-color="#040608" stop-opacity="0"/>
+      <stop offset="0.74" stop-color="#040608" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#040608" stop-opacity="0.96"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.46" r="0.78">
+      <stop offset="0.52" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.84"/>
+    </radialGradient>
+    <filter id="cloudNoise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.016" numOctaves="4" seed="19" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.72  0 0 0 0 0.74  0 0 0 0.34 -0.10"/>
+    </filter>
+    <filter id="blur36" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="36"/></filter>
+    <filter id="blur16" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="blur6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.88"/>
+    </filter>
+  </defs>
+
+  <!-- Cold teal-amber dusk sky -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="500" fill="url(#tealHaze)"/>
+  <rect width="1280" height="540" fill="url(#sunsetGlow)"/>
+  <rect width="1280" height="460" filter="url(#cloudNoise)" opacity="0.55"/>
+
+  <!-- Low storm cloud bands -->
+  <g fill="#081319" opacity="0.55" filter="url(#blur16)">
+    <ellipse cx="240" cy="118" rx="340" ry="52"/>
+    <ellipse cx="760" cy="86" rx="420" ry="48"/>
+    <ellipse cx="1090" cy="154" rx="290" ry="44"/>
+    <ellipse cx="470" cy="212" rx="310" ry="34"/>
+  </g>
+
+  <!-- Distant mountain ridge behind the main island -->
+  <path d="M160 432 L235 404 L310 388 L395 362 L470 374 L555 344 L640 356 L720 334 L810 350 L915 338 L1015 372 L1110 408 L1190 432 Z" fill="#132429" opacity="0.72"/>
+
+  <!-- Volumetric lighthouse searchlight beams cutting across the fog -->
+  <polygon points="882,216 90,332 150,456 882,226" fill="url(#beamLeft)" filter="url(#blur16)"/>
+  <polygon points="888,216 1280,268 1280,348 888,225" fill="url(#beamRight)" filter="url(#blur16)"/>
+
+  <!-- Main abandoned island silhouette: jagged cliffs, dead pine ridges, radar ruins, lighthouse promontory -->
+  <g fill="#0b1418">
+    <path d="M210 436 L254 418 L286 394 L328 386 L368 352 L412 346 L448 322 L496 330 L538 308 L584 316 L626 338 L674 330 L724 348 L774 328 L818 304 L856 292 L898 294 L936 318 L972 356 L1016 372 L1054 410 L1088 436 Z"/>
+    <!-- Abandoned concrete bunker & broken radar dish on the central ridge -->
+    <rect x="518" y="292" width="42" height="20"/>
+    <rect x="526" y="284" width="16" height="10"/>
+    <path d="M566 312 L574 286 L582 312 Z"/>
+    <path d="M558 286 A18 18 0 0 1 588 294 L574 294 Z"/>
+    <!-- Pine treeline silhouettes along the spine -->
+    <path d="M352 358 L358 336 L364 358 L370 332 L376 356 L383 338 L389 358 Z"/>
+    <path d="M428 330 L434 306 L440 328 L447 298 L454 326 L461 308 L468 330 Z"/>
+    <path d="M610 340 L616 318 L622 340 L629 314 L636 338 L642 322 L648 340 Z"/>
+    <path d="M754 336 L760 314 L766 334 L773 308 L780 332 Z"/>
+  </g>
+
+  <!-- Lighthouse structure on the rocky headland -->
+  <g>
+    <!-- Keeper house ruins next to tower -->
+    <path d="M812 308 L836 290 L860 308 V324 H812 Z" fill="#091014"/>
+    <rect x="820" y="284" width="6" height="14" fill="#091014"/>
+    <!-- Tiny lit amber window in abandoned keeper house -->
+    <rect x="831" y="304" width="5" height="7" fill="#d9922a" opacity="0.75"/>
+    <!-- Tapered lighthouse tower -->
+    <polygon points="871,298 876,232 894,232 899,298" fill="#0c1418"/>
+    <!-- Subtle warm rim highlight on left edge of lighthouse tower -->
+    <polygon points="871,298 876,232 879,232 875,298" fill="#70532c" opacity="0.45"/>
+    <!-- Gallery deck & lantern cage -->
+    <rect x="871" y="227" width="28" height="5" fill="#080d10"/>
+    <rect x="877" y="210" width="16" height="17" fill="#1a2428" stroke="#080d10" stroke-width="2"/>
+    <!-- Dome cap & lightning rod -->
+    <path d="M874 210 Q885 198 896 210 Z" fill="#080d10"/>
+    <line x1="885" y1="190" x2="885" y2="202" stroke="#080d10" stroke-width="2"/>
+    <!-- Lighthouse beacon glow -->
+    <circle cx="885" cy="218" r="78" fill="url(#beaconCore)"/>
+    <ellipse cx="885" cy="218" rx="130" ry="18" fill="#f2b134" opacity="0.24" filter="url(#blur6)"/>
+    <circle cx="885" cy="218" r="7" fill="#fff9e6"/>
+  </g>
+
+  <!-- Drifting coastal fog bank wrapping the base of the island -->
+  <g filter="url(#blur36)">
+    <ellipse cx="520" cy="422" rx="440" ry="38" fill="#9bc2be" opacity="0.20"/>
+    <ellipse cx="880" cy="418" rx="340" ry="34" fill="#e6b673" opacity="0.16"/>
+    <ellipse cx="260" cy="434" rx="300" ry="30" fill="#6ca3a0" opacity="0.15"/>
+  </g>
+
+  <!-- Dark sea -->
+  <rect x="0" y="432" width="1280" height="288" fill="url(#sea)"/>
+
+  <!-- Distant sea stacks in the mist -->
+  <polygon points="144,438 158,414 174,422 184,438" fill="#0c171c" opacity="0.75"/>
+  <polygon points="1132,438 1148,416 1162,438" fill="#0c171c" opacity="0.65"/>
+
+  <!-- Water reflections from lighthouse and sunset -->
+  <polygon points="866,432 904,432 938,650 832,650" fill="url(#waterAmber)" filter="url(#blur6)"/>
+  <g stroke="#f2b134" stroke-linecap="round" opacity="0.45">
+    <line x1="872" y1="442" x2="898" y2="442" stroke-width="2"/>
+    <line x1="866" y1="454" x2="902" y2="454" stroke-width="2"/>
+    <line x1="860" y1="468" x2="908" y2="468" stroke-width="2.2"/>
+    <line x1="868" y1="485" x2="896" y2="485" stroke-width="1.8"/>
+    <line x1="854" y1="504" x2="910" y2="504" stroke-width="2"/>
+    <line x1="864" y1="526" x2="904" y2="526" stroke-width="1.6"/>
+  </g>
+
+  <!-- Subtle dark wave texture across the sea -->
+  <g stroke="#3fb8af" stroke-opacity="0.10" stroke-width="1.4">
+    <line x1="80" y1="458" x2="260" y2="458"/>
+    <line x1="390" y1="448" x2="580" y2="448"/>
+    <line x1="510" y1="476" x2="740" y2="476"/>
+    <line x1="960" y1="464" x2="1180" y2="464"/>
+    <line x1="430" y1="512" x2="670" y2="512"/>
+    <line x1="980" y1="502" x2="1220" y2="502"/>
+    <line x1="560" y1="548" x2="810" y2="548"/>
+  </g>
+
+  <!-- Abandoned wooden pier jutting into the misty bay from the left -->
+  <g>
+    <!-- Teal reflection of pier lantern in the water -->
+    <ellipse cx="386" cy="540" rx="28" ry="72" fill="url(#waterTeal)" filter="url(#blur6)"/>
+    <!-- Submerged pilings reflections -->
+    <g fill="#030507" opacity="0.75">
+      <rect x="116" y="534" width="16" height="80"/>
+      <rect x="218" y="514" width="14" height="72"/>
+      <rect x="308" y="498" width="12" height="66"/>
+      <rect x="380" y="486" width="11" height="58"/>
+    </g>
+    <!-- Half-sunken rowboat tethered near the end of the pier -->
+    <path d="M416 498 Q454 504 492 492 L480 510 Q448 516 422 508 Z" fill="#091014"/>
+    <line x1="390" y1="470" x2="424" y2="500" stroke="#182428" stroke-width="1.6"/>
+
+    <!-- Pier pilings and cross-braces -->
+    <g fill="#090e12">
+      <polygon points="0,504 404,462 404,471 0,524"/>
+      <rect x="114" y="474" width="18" height="66"/>
+      <rect x="216" y="464" width="15" height="56"/>
+      <rect x="306" y="454" width="13" height="50"/>
+      <rect x="379" y="420" width="11" height="70"/>
+      <!-- Broken outer piling standing alone in water -->
+      <polygon points="444,468 453,466 455,502 444,502"/>
+    </g>
+    <!-- Cross-bracing timbers -->
+    <g stroke="#080c10" stroke-width="4">
+      <line x1="124" y1="486" x2="222" y2="512"/>
+      <line x1="222" y1="478" x2="312" y2="500"/>
+      <line x1="312" y1="470" x2="384" y2="486"/>
+    </g>
+    <!-- Wet plank highlights catching teal and amber light -->
+    <g fill="#2b4c50" opacity="0.55">
+      <polygon points="34,500 84,494 88,497 36,503"/>
+      <polygon points="108,491 164,485 168,488 110,494"/>
+      <polygon points="196,482 256,475 259,478 198,485"/>
+      <polygon points="282,473 340,467 342,469 284,475"/>
+      <polygon points="354,465 402,461 403,463 356,467"/>
+    </g>
+    <!-- Slack mooring rope -->
+    <path d="M124 480 Q172 504 222 472" fill="none" stroke="#152024" stroke-width="2"/>
+    <path d="M312 462 Q348 482 384 456" fill="none" stroke="#152024" stroke-width="1.8"/>
+
+    <!-- Crooked lantern hook & cold teal storm lantern at end of pier -->
+    <path d="M385 422 L385 406 L400 406 L400 414" fill="none" stroke="#121c21" stroke-width="3"/>
+    <circle cx="400" cy="420" r="56" fill="url(#pierLamp)"/>
+    <rect x="396" y="414" width="8" height="11" rx="2" fill="#9cf7ef"/>
+    <circle cx="400" cy="419" r="3" fill="#ffffff"/>
+  </g>
+
+  <!-- Low foreground mist drifting over dark water -->
+  <g filter="url(#blur36)">
+    <ellipse cx="320" cy="520" rx="380" ry="44" fill="#6fa6a2" opacity="0.13"/>
+    <ellipse cx="940" cy="500" rx="380" ry="42" fill="#89a8a6" opacity="0.10"/>
+  </g>
+
+  <!-- Distant dark seabirds silhouettes in the dusk sky -->
+  <g fill="none" stroke="#0b151a" stroke-width="1.8" stroke-linecap="round" opacity="0.7">
+    <path d="M686 248 Q692 242 697 247 Q702 242 708 248"/>
+    <path d="M718 236 Q722 232 726 236 Q730 232 734 236"/>
+    <path d="M662 262 Q666 258 670 261 Q674 258 678 262"/>
+  </g>
+
+  <!-- Foreground dark rocky shoreline framing left and right corners -->
+  <path d="M0 540 L74 552 L138 584 L196 632 L250 720 H0 Z" fill="#040608"/>
+  <path d="M1280 558 L1212 578 L1158 628 L1096 720 H1280 Z" fill="#040608"/>
+
+  <!-- Bottom shade for clean title contrast -->
+  <rect width="1280" height="720" fill="url(#bottomShade)"/>
+
+  <!-- Monumental studio typography matching Mystery Of Pizzaplex project cover -->
+  <g font-family="Bahnschrift, 'Arial Narrow', sans-serif" filter="url(#shadow)" text-anchor="middle">
+    <text x="640" y="542" font-size="38" font-weight="600" fill="#cfc9bd" letter-spacing="16">THE</text>
+    <text x="640" y="644" font-size="118" font-weight="700" fill="#efe9dd" letter-spacing="5">DEAD ISLAND</text>
+    <text x="640" y="690" font-size="24" font-weight="700" fill="#f2b134" letter-spacing="6">REMASTERED   ·   CHAPTER 2</text>
+  </g>
+
+  <rect width="1280" height="720" fill="url(#vignette)"/>
+</svg>
